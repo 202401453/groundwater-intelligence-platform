@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "IBM Plex Sans", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #ECF6F9;
+  --color-surface: #FFFFFF;
+  --color-ink: #142836;
+  --color-ink-muted: #455D6C;
+  --color-ink-subtle: #697F8D;
+
+  --color-ocean: #175A8C;
+  --color-aqua: #1B8E99;
+  --color-turquoise: #25A097;
+  --color-teal: #157874;
+  --color-mint: #218663;
+  --color-sage: #3B7C5C;
+  --color-sand: #EFE2CA;
+  --color-earth: #8F6940;
+  --color-clay: #B57B4C;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Layered Hydrogeological Canvas: soft aqua, ocean, mint, and warm earthy beige */
+.hydro-ambient-canvas {
+  background-color: #EDF6F8;
+  background-image:
+    radial-gradient(at 6% 8%, rgba(154, 219, 238, 0.44) 0px, transparent 46%),
+    radial-gradient(at 94% 12%, rgba(169, 232, 206, 0.42) 0px, transparent 45%),
+    radial-gradient(at 84% 72%, rgba(235, 217, 184, 0.48) 0px, transparent 48%),
+    radial-gradient(at 14% 86%, rgba(173, 229, 227, 0.44) 0px, transparent 46%),
+    radial-gradient(at 52% 42%, rgba(247, 241, 227, 0.55) 0px, transparent 58%);
+}
+
+.hydro-topo-texture {
+  background-image: url('/images/topo-watershed-pattern.jpg');
+  background-size: 680px 680px;
+  background-repeat: repeat;
+}
+
+/* Soft layered glass & environmental elevation */
+.card-soft-shadow {
+  box-shadow:
+    0 1px 2px rgba(20, 40, 54, 0.045),
+    0 8px 22px rgba(23, 90, 140, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.card-hover-lift {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 14px rgba(20, 40, 54, 0.07),
+    0 14px 30px rgba(23, 90, 140, 0.095),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Crisp custom select chevron for uniform cross-browser dropdown polish */
+.hydro-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23175A8C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 14px 14px;
+  padding-right: 2rem;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E8F1F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B3CCD6;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8EB2C1;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #E7F3F1;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  border: 1px solid #C6E0DB;
+  box-shadow: 0 8px 22px rgba(20, 40, 54, 0.12);
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #142836;
+}

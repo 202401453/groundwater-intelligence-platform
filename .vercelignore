@@ -1,0 +1,5 @@
+# Exclude 692MB raw CSV & local helper scripts from Vercel deployments
+data/
+scripts/
+*.csv
+*.zip

@@ -1,0 +1,14 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local env overrides
+.env
+.env.local
+
+# Raw 692MB CSV dataset stays local (pre-aggregated JSON lives in public/data/)
+data/*.csv
+data/**/*.csv
+*.zip
+__pycache__/

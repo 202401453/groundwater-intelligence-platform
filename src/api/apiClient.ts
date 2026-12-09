@@ -17,7 +17,7 @@ export const API_CONFIG = {
   useLiveMl:
     import.meta.env?.VITE_USE_LIVE_ML === 'true' ||
     import.meta.env?.VITE_USE_MOCK_DATA === 'false',
-  timeoutMs: 15000,
+  timeoutMs: 30000,
 };
 
 export const apiClient: AxiosInstance = axios.create({

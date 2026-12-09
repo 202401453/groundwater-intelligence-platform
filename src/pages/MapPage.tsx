@@ -482,7 +482,7 @@ export function MapPage() {
               <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#D2E5E6]">
                 <div className="min-w-0">
                   <span className="text-[11px] font-mono font-medium text-[#17898D] block">
-                    {selectedStation.code} · Demo Coordinates
+                    {selectedStation.code} · {selectedStation.agency ?? 'CGWB'}
                   </span>
                   <h2 className="text-base font-bold text-[#152836] mt-0.5">
                     {selectedStation.name}

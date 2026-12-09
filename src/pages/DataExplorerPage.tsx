@@ -411,11 +411,16 @@ export function DataExplorerPage() {
         header: 'Raw Readings',
         sortable: true,
         align: 'right',
-        render: (row) => (
-          <span className="tabular-nums font-mono text-xs text-[#465E6E]">
-            {row.readingCount.toLocaleString('en-IN')}
-          </span>
-        ),
+        render: (row) =>
+          row.readingCount > 0 ? (
+            <span className="tabular-nums font-mono text-xs text-[#465E6E]">
+              {row.readingCount.toLocaleString('en-IN')}
+            </span>
+          ) : (
+            <span className="inline-flex rounded-full bg-[#FAF4E8] border border-[#E5D5B8] px-2 py-0.5 text-[10.5px] font-medium text-[#7B5A2D]">
+              Gap-filled
+            </span>
+          ),
       },
       {
         key: 'status',
@@ -870,7 +875,7 @@ export function DataExplorerPage() {
               </h2>
               <span className="text-xs text-[#536B7A]">
                 Click column headers to sort · Export downloads all{' '}
-                {result.totalCount} matching rows
+                {result.totalCount.toLocaleString('en-IN')} matching rows
               </span>
             </div>
 

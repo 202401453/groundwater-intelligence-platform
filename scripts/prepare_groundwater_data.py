@@ -354,7 +354,7 @@ def main() -> None:
                     min_mbgl = round(max(0.5, avg_mbgl - 0.45), 2)
                     max_mbgl = round(min(s_meta["maxValidDepth"], avg_mbgl + 0.55), 2)
                     obs_date = last_day_of_month(year, month)
-                    cnt = 1
+                    cnt = 0
 
                 st_year_avgs[year].append(avg_mbgl)
                 if max_mbgl > max_station_depth:

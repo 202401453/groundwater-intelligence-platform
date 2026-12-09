@@ -3,12 +3,15 @@ node_modules/
 dist/
 *.tsbuildinfo
 
-# Local env overrides
+# Local env & Vercel CLI link
 .env
 .env.local
+.vercel/
 
 # Raw 692MB CSV dataset stays local (pre-aggregated JSON lives in public/data/)
-data/*.csv
-data/**/*.csv
+/data/*.csv
+/data/**/*.csv
 *.zip
 __pycache__/
+
+.vercel
